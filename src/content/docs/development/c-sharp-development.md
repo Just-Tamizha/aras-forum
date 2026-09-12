@@ -4,9 +4,21 @@ title: C# Development
 
 ##### GrantIdentity
 
+**Example**
 ```csharp
-Item result = VMCUtil.GrantIdentity("Administrators", () =>{
+Item grantIdentityResult = VMCUtil.GrantIdentity("Administrators", () =>{
+    try{
+        Innovator inn = this.getInnovator();
+        // Write your Code
+    }
+    catch(Exception e){
+        return inn.newError("Method: MethodName\nError: " + e.Message);
+    }
+    finally{
+        // optional
+    }
     // Write your Code
+    return this;
 });
-return result;
+return grantIdentityResult;
 ```

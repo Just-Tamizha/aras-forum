@@ -45,6 +45,10 @@ export default defineConfig({
 					label: 'Reference',
 					items: [{ autogenerate: { directory: 'reference' } }],
 				},
+                {
+					label: 'Concepts',
+					items: [{ autogenerate: { directory: 'concepts' } }],
+				},
 			],
 			customCss: [
 				// Relative path to your custom CSS file
