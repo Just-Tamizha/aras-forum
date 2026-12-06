@@ -38,11 +38,31 @@ All commands are run from the root of the project, from a terminal:
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
 | `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run dev`             | Starts local dev server at `localhost:4000` by default |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## Deployment and local configuration
+
+Copy `.env.example` to `.env` to set local defaults. The config supports:
+
+| Variable | Purpose | Default |
+| :--- | :--- | :--- |
+| `DEPLOY_TARGET` | Deployment label shown in build output | (empty) |
+| `SITE_URL` | Canonical site URL | `http://localhost:4000` |
+| `BASE_PATH` | Site base path | `/` |
+| `DEV_PORT` | Local development server port | `4000` |
+
+Command-line options override `.env` values. For example:
+
+```sh
+npm run dev -- --port=4321
+npm run build -- --target=production --site=https://example.com --base=/
+```
+
+GitHub Actions supplies the site URL and base path for GitHub Pages and production builds.
 
 ## 👀 Want to learn more?
 

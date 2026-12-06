@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Compile Astro Project (Staging/Pages)
-        run: npm run build -- --target=github
+        run: npm run build -- --target=github --site=https://${{ github.repository_owner }}.github.io --base=/aras-forum/
 
       - name: Upload Build Artifacts
         uses: actions/upload-pages-artifact@v4
@@ -61,7 +61,6 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: ${{ vars.DOMAIN_URL }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
@@ -76,7 +75,7 @@ jobs:
         run: npm ci
 
       - name: Compile Astro Project (Production)
-        run: npm run build -- --target=production
+        run: npm run build -- --target=production --site=${{ secrets.DOMAIN_URL }} --base=/
 
       - name: Upload Files to FTP Server
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

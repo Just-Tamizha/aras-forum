@@ -4,20 +4,31 @@ import starlight from '@astrojs/starlight';
 import { starlightBasePath } from "starlight-base-path";
 import starlightLinksValidator from 'starlight-links-validator'
 import mermaid from 'astro-mermaid';
-let site = 'http://localhost:3000'; let base = '/';
 const args = process.argv.slice(2);
-const targetArg = args.find(arg => arg.startsWith('--target='));
-const deployTarget = targetArg ? targetArg.split('=')[1] : '';
-if (deployTarget == "github") {
-	site = 'https://Just-Tamizha.github.io';
-	base = '/aras-forum/';
+const port= 4000;
+/** @type {Record<string, string>} */
+const parsedArgs = {};
+for (let i = 0; i < args.length; i++) {
+	const arg = args[i];
+	if (!arg.startsWith('--')) continue;
+	if (arg.includes('=')) {
+		const eqIndex = arg.indexOf('=');
+		const key = arg.slice(2, eqIndex);
+		if (!key) continue;
+		parsedArgs[key] = arg.slice(eqIndex + 1);
+	}
 }
-else if (deployTarget == "production") {
-	site = 'https://aras.pingtamizha.com';
-	base = '/';
+let site = `http://localhost:${port}`; let base = '/';
+if (Object.hasOwn(parsedArgs, "target")) {
+	if (!Object.hasOwn(parsedArgs, "site") || !Object.hasOwn(parsedArgs, "base")) {
+		console.error("Error: When using --target, you must also provide --site and --base arguments.");
+		process.exit(1);
+	}
+	else {
+		site = parsedArgs["site"];
+		base = parsedArgs["base"];
+	}
 }
-console.log(`Deploy Target: ${deployTarget}, Site: ${site}, Base: ${base}`);
-// https://astro.build/config
 export default defineConfig({
 	site, base,
 	integrations: [
@@ -64,5 +75,5 @@ export default defineConfig({
 		}),
 	],
 	// Port Configuration for the development server. Default is 4321
-	server: { port: 4000 },
+	server: { port: port },
 });
