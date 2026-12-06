@@ -6,9 +6,9 @@ title: C# Development
 
 **Example**
 ```csharp
+Innovator inn = this.getInnovator();
 Item grantIdentityResult = VMCUtil.GrantIdentity("Administrators", () =>{
     try{
-        Innovator inn = this.getInnovator();
         // Write your Code
     }
     catch(Exception e){
@@ -21,4 +21,10 @@ Item grantIdentityResult = VMCUtil.GrantIdentity("Administrators", () =>{
     return this;
 });
 return grantIdentityResult;
+```
+Tamizha 
+
+```mermaid
+flowchart TD
+    A[Astro Build] --> B[Render Diagram]
 ```

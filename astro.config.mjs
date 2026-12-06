@@ -3,10 +3,11 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { starlightBasePath } from "starlight-base-path";
 import starlightLinksValidator from 'starlight-links-validator'
+import mermaid from 'astro-mermaid';
 let site = 'http://localhost:3000'; let base = '/';
 const args = process.argv.slice(2);
 const targetArg = args.find(arg => arg.startsWith('--target='));
-const deployTarget = targetArg ? targetArg.split('=')[1] : ''; 
+const deployTarget = targetArg ? targetArg.split('=')[1] : '';
 if (deployTarget == "github") {
 	site = 'https://Just-Tamizha.github.io';
 	base = '/aras-forum/';
@@ -20,6 +21,10 @@ console.log(`Deploy Target: ${deployTarget}, Site: ${site}, Base: ${base}`);
 export default defineConfig({
 	site, base,
 	integrations: [
+		mermaid({
+			theme: 'forest',
+			autoTheme: true
+		}),
 		starlight({
 			title: 'Aras Forum',
 			favicon: '/favicon.svg',
@@ -45,7 +50,7 @@ export default defineConfig({
 					label: 'Reference',
 					items: [{ autogenerate: { directory: 'reference' } }],
 				},
-                {
+				{
 					label: 'Concepts',
 					items: [{ autogenerate: { directory: 'concepts' } }],
 				},

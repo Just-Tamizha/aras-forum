@@ -10,7 +10,6 @@ title: JavaScript Development
 const inn = new Innovator();
 try
 {
-    const inn = new Innovator();
     // Write your Code
 }
 catch (Exception e)
