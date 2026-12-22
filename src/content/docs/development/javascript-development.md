@@ -23,3 +23,18 @@ finally
 // Write your Code
 return this;
 ```
+Multiselect and deselect, Shortcut in grid
+
+```js
+const innerGrid = gridApplet._grid;
+  if (innerGrid && !innerGrid.hrdeeLockUnlockSelectBound) {
+    innerGrid.hrdeeLockUnlockSelectBound = true;
+    innerGrid.on("selectRow", function () {
+      setTimeout(function () {
+        if (window.layout && window.layout.observer) {
+          window.layout.observer.notify("UpdateTearOffWindowState");
+        }
+      }, 0);
+    });
+  }
+```
